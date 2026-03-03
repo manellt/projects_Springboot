@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    h1 {
+      color: #3498db;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+    .btn-delete {
+      background-color: #e74c3c;
+    }
+    .btn-dashboard {
+      background-color: #2ecc71;
+    }
+    .empty-message {
+      font-style: italic;
+      color: #777;
+      margin-top: 20px;
+    }
+    .search-form {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Student List</h1>
+
+  <!-- Search Form -->
+  <form class="search-form" th:action="@{/students/search}" method="get">
+    <input type="text" name="keyword" placeholder="Search by name or major">
+    <button type="submit" class="btn">Search</button>
+  </form>
+
+  <!-- Buttons -->
+  <a th:href="@{/students/register}" class="btn">Register New Student</a>
+  <a th:href="@{/students/dashboard}" class="btn btn-dashboard">Dashboard</a>
+
+  <!-- Empty Message -->
+  <div th:if="${students.empty}" class="empty-message">
+    <p>No students registered yet.</p>
+  </div>
+
+  <!-- Student Table -->
+  <table th:unless="${students.empty}">
+    <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Major</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student, iter : ${students}">
+      <td th:text="${student.name}">John Doe</td>
+      <td th:text="${student.email}">john@example.com</td>
+      <td th:text="${student.major}">Computer Science</td>
+      <td>
+        <a th:href="@{/students/edit/{i}(i=${iter.index})}" class="btn">Edit</a>
+        <a th:href="@{/students/delete/{i}(i=${iter.index})}" class="btn btn-delete"
+           onclick="return confirm('Are you sure you want to delete this student?');">Delete</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <a th:href="@{/}" class="btn">Back to Home</a>
+  </p>
+</div>
+</body>
+</html>
